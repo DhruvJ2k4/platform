@@ -1,20 +1,24 @@
-<p><img src=".github/readme/banner.svg" width="100%" alt="Market data platform, with rows of prices being built up and locked in"></p>
+# What did the market know on Tuesday?
 
-Before you can test a trading idea on old prices, you need old prices you can trust. This builds that record for Indian shares: years of daily price files, cleaned the same way every time, and able to answer one question honestly. *What would I have known on that day?*
+A split announced on Wednesday should never influence a Tuesday decision. I built a point-in-time data platform for Indian equities to keep those two views of history separate.
 
-[Why that question matters](#why-that-question-matters) &nbsp; [How it works](#how-it-works) &nbsp; [Run the tests](#run-the-tests) &nbsp; [What's missing](#what-it-cant-do-yet)
+[![Illustrative prices with future observations excluded](.github/readme/ledger.svg)](https://dhruvj2k4.github.io/work/market-data/)
 
-**August 2026: paused at the data layer.** The trading engine that was meant to sit on top is designed and not built.
+**[Move the market close](https://dhruvj2k4.github.io/work/market-data/)** · [Inspect the golden test](tests/golden/test_golden_universe.py) · [Run the fixtures](#run-the-tests)
 
-## Why that question matters
+## One event, two dates
 
-Say you test an idea on every company that's on the exchange today. It'll look great, because the companies that went bust aren't in your list. Or you use a stock split that was announced on Friday to make a decision on Tuesday. Both mistakes are easy to make, and both make a bad idea look like a good one.
+| As of close | Information available in this example |
+|---|---|
+| Tuesday | No public announcement of a split |
+| Wednesday | A two-for-one split has been announced |
+| Friday | The split takes effect and prices need a consistent share basis |
 
-So here every fact carries the date it became known. Ask for a day in the past, and you only get what was public by then, including companies that have since disappeared or changed their name.
+The example uses fictional data. The pipeline keeps the publication date alongside the event date and reports exclusion reasons when building a historical universe.
 
-## How it works
+## Pipeline guarantees
 
-<p><img src=".github/readme/how.svg" width="100%" alt="Daily files in three formats are kept as they are, then parsed or stopped, then turned into seven checked tables. You ask what you could buy on a date. The trading engine is designed but not built"></p>
+<p><img src=".github/readme/how.svg" width="100%" alt="Daily files in three formats are kept as they are, then parsed or stopped, then turned into seven checked tables. You ask what you could buy on a date. The output explains which shares qualify and why others are excluded"></p>
 
 - **Raw files are never edited.** Everything else is rebuilt from them, so a mistake in the cleaning can always be undone.
 - **It stops when it's unsure.** The exchange has changed its file format over the years. If a file doesn't match a known format exactly, the build fails and nothing is published.
@@ -33,19 +37,15 @@ You need [uv](https://docs.astral.sh/uv/). It fetches the right Python for you.
 ```bash
 git clone https://github.com/DhruvJ2k4/platform.git
 cd platform
-uv sync
-uv run pytest               # 466 tests, on small sample files in the repo
+uv sync --locked --all-extras --dev
+uv run pytest               # unit, property, golden and integration tests on local fixtures
 uv run platform --help      # the four commands
 ```
 
-## What it can't do yet
+## Source data and scope
 
-- **There's no data in the repo.** The exchange's website terms don't allow automated downloads. Before you use the `ingest` command, make sure you have permission for wherever you point it.
-- No backtests, no signals and no trades. Those folders are empty.
-- It only knows end-of-day prices, and only for India's National Stock Exchange.
+The release covers end-of-day data for India’s National Stock Exchange, from ingestion through historical queries. Fixtures are included. Supply authorized historical files for real datasets. The exchange restricts automated downloads, so check source permissions before running ingestion.
 
-There's no licence file yet, so please ask before you reuse any of it.
+Backtesting, signal generation and trading sit outside the current data layer. See the [design index](docs/design/00-INDEX.md) for the broader architecture.
 
----
-
-More by dhruv: [Bias in loan models](https://github.com/DhruvJ2k4/Bias_Detection_Mitigation-ResearchPaper) is about models that look fair and aren't, and [ElectricGuitar101](https://github.com/DhruvJ2k4/electricguitar101) listens to a guitar.
+Please ask before reusing this code.
