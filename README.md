@@ -2,11 +2,19 @@
 
 A split announced on Wednesday should never influence a Tuesday decision. I built a point-in-time data platform for Indian equities to keep those two views of history separate.
 
-[![Illustrative prices with future observations excluded](.github/readme/ledger.svg)](https://dhruvj2k4.github.io/work/market-data/)
+[![ALPHA, a synthetic share certificate that becomes thirty shares after splits and bonuses](.github/readme/certificate.jpg)](https://dhruvj2k4.github.io/#market)
 
-**[Move the market close](https://dhruvj2k4.github.io/work/market-data/)** · [Inspect the golden test](tests/golden/test_golden_universe.py) · [Run the fixtures](#run-the-tests)
+**[Step through the certificate](https://dhruvj2k4.github.io/#market)** · [Move the market close](https://dhruvj2k4.github.io/work/market-data/) · [Run the fixtures](#run-the-tests)
+
+## How ₹100 becomes ₹3.33
+
+The [ALPHA fixture](tests/golden/golden_scenario.py) starts with one share. A five-for-one split takes it to five, a bonus doubles the count, and two events on the same day triple it again. The cash dividend leaves the share count unchanged.
+
+On the final share basis, that original ₹100 close reads **₹100 ÷ 30 = ₹3.33**. The engine keeps the full adjustment factor until it rounds the displayed price. This is a historical price adjustment. It says nothing about investment returns.
 
 ## One event, two dates
+
+[![A separate trading week with future observations excluded](.github/readme/ledger.svg)](https://dhruvj2k4.github.io/work/market-data/)
 
 | As of close | Information available in this example |
 |---|---|
