@@ -6,11 +6,11 @@ A split announced on Wednesday should never influence a Tuesday decision. I buil
 
 **[Step through the certificate](https://dhruvj2k4.github.io/#market)** · [Move the market close](https://dhruvj2k4.github.io/work/market-data/) · [Run the fixtures](#run-the-tests)
 
-## How ₹100 becomes ₹3.33
+## The same ₹100 across 30 shares
 
 The [ALPHA fixture](tests/golden/golden_scenario.py) starts with one share. A five-for-one split takes it to five, a bonus doubles the count, and two events on the same day triple it again. The cash dividend leaves the share count unchanged.
 
-On the final share basis, that original ₹100 close reads **₹100 ÷ 30 = ₹3.33**. The engine keeps the full adjustment factor until it rounds the displayed price. This is a historical price adjustment. It says nothing about investment returns.
+On the final share basis, each share represents one thirtieth of the original close. **30 × ₹3⅓ = ₹100**. The engine keeps the full adjustment factor until it rounds the displayed price. To measure a return, you also need a later market price.
 
 ## One event, two dates
 
